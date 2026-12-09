@@ -156,7 +156,7 @@ THEN  Note file: Move file to → "transcripts/{{match}}"
 
 **Stop button** — cancel a running scan; the file currently being processed finishes cleanly and the rest are skipped.
 
-**Scheduled scans** — run automatically on an interval (minimum 5 minutes).
+**Scheduled scans** — run automatically on an interval: any positive number of minutes, decimals allowed (default 5) *(any value since v0.27.1)*.
 
 **Scan scopes** — Latest created, Latest modified, or Entire vault, with a configurable note count (1-1000) for the two "latest" scopes.
 ```yaml
@@ -487,7 +487,7 @@ Placeholders mix freely in the same value:
 - **Current file**: "Run conditional rules on current file"
 
 ### Schedule execution
-Settings → Scan interval (minutes) → Set interval (minimum 5)
+Settings → Scan interval (minutes) → Set any positive number of minutes (decimals allowed, e.g. `0.5` = 30 seconds). Empty or invalid input falls back to the default of 5 minutes.
 
 The plugin runs automatically based on your selected scope.
 

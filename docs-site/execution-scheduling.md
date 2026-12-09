@@ -20,7 +20,7 @@ Cancels a running scan. The file currently being processed finishes cleanly and 
 
 ## Scheduled scans
 
-Set a scan interval (minimum 5 minutes) in the settings, and the plugin runs automatically on that interval using your configured scan scope.
+Set a scan interval in the settings, and the plugin runs automatically on that interval using your configured scan scope. Any positive number of minutes works, decimals included (`0.5` = 30 seconds); empty or invalid input falls back to the default of 5 minutes. If a scan is still running when the next one is due, the next one is skipped, so short intervals never stack up. Pair a short interval with a small "latest N notes" scope to keep each run light.
 
 ## Scan scopes
 

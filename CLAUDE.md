@@ -83,7 +83,7 @@ Single ~2200-line file: class `ConditionalPropertiesPlugin extends Plugin` (rule
 ### Settings shape (`loadData()`)
 ```
 rules: Rule[]
-scanIntervalMinutes (min 5)
+scanIntervalMinutes (any positive number, default 5 — see _normalizeScanInterval())
 scanScope: latestCreated | latestModified | entireVault
 scanCount
 operatorMigrationVersion   // current: 3 — see _migrateRules()
@@ -207,4 +207,4 @@ Release checklist:
 - Don't introduce a TypeScript/build pipeline unless explicitly asked — the repo is intentionally source-shipped.
 - Don't touch `data.json` as if it were source; it's per-vault user state.
 - Don't modify body content of notes — the plugin's contract is "only frontmatter and titles".
-- Don't drop the minimum 5-minute scheduler floor.
+- Keep `_normalizeScanInterval()` as the single place that validates the scan interval (positive number, falls back to `DEFAULT_SCAN_INTERVAL_MINUTES`).

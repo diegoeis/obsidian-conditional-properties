@@ -9,12 +9,16 @@
 // eslint-disable-next-line @typescript-eslint/no-require-imports, no-redeclare -- hand-written CommonJS main.js by design, see comment above
 const { Plugin, Notice, Setting, PluginSettingTab, ButtonComponent, DropdownComponent, moment, debounce, normalizePath, FileSystemAdapter } = require("obsidian");
 
+// Scheduled-scan interval used on a fresh install and whenever the stored
+// or typed value isn't a positive number (see _normalizeScanInterval()).
+const DEFAULT_SCAN_INTERVAL_MINUTES = 5;
+
 class ConditionalPropertiesPlugin extends Plugin {
 	async onload() {
 		const loaded = await this.loadData();
 		this.settings = Object.assign({
 			rules: [],
-			scanIntervalMinutes: 5,
+			scanIntervalMinutes: DEFAULT_SCAN_INTERVAL_MINUTES,
 			lastRun: null,
 			scanScope: "latestCreated",
 			scanCount: 15,
@@ -83,8 +87,20 @@ class ConditionalPropertiesPlugin extends Plugin {
 		this.requestStopScan();
 	}
 
+	/**
+	 * Normalizes a user-entered scan interval. Any positive number of
+	 * minutes is accepted (decimals too, e.g. 0.5 = 30 seconds); empty,
+	 * non-numeric, zero or negative input falls back to the 5-minute
+	 * default. Overlapping runs are not a risk at short intervals:
+	 * `runScan()` returns early while a scan is still in progress.
+	 */
+	_normalizeScanInterval(value) {
+		const minutes = Number(value);
+		return Number.isFinite(minutes) && minutes > 0 ? minutes : DEFAULT_SCAN_INTERVAL_MINUTES;
+	}
+
 	_setupScheduler() {
-		const minutes = Math.max(5, Number(this.settings.scanIntervalMinutes || 5));
+		const minutes = this._normalizeScanInterval(this.settings.scanIntervalMinutes);
 		return window.setInterval(async () => {
 			try {
 				await this.runScan();
@@ -1995,7 +2011,7 @@ class ConditionalPropertiesSettingTab extends PluginSettingTab {
 					// below instead of skipping straight past them.
 					this.plugin.settings = {
 						rules: [],
-						scanIntervalMinutes: 5,
+						scanIntervalMinutes: DEFAULT_SCAN_INTERVAL_MINUTES,
 						lastRun: null,
 						scanScope: "latestCreated",
 						scanCount: 15,
@@ -2074,12 +2090,12 @@ class ConditionalPropertiesSettingTab extends PluginSettingTab {
 			// Scan Interval Setting
 			new Setting(configItemsEl)
 				.setName("Scan interval (minutes)")
-				.setDesc("Minimum 5 minutes")
+				.setDesc(`Any positive number, decimals allowed (0.5 = 30 seconds). Default: ${DEFAULT_SCAN_INTERVAL_MINUTES} minutes`)
 				.addText(text => {
-					text.setPlaceholder("5")
-					.setValue(String(this.plugin.settings.scanIntervalMinutes || 5))
+					text.setPlaceholder(String(DEFAULT_SCAN_INTERVAL_MINUTES))
+					.setValue(String(this.plugin._normalizeScanInterval(this.plugin.settings.scanIntervalMinutes)))
 					.onChange((value) => {
-						this.plugin.settings.scanIntervalMinutes = Math.max(5, Number(value) || 5);
+						this.plugin.settings.scanIntervalMinutes = this.plugin._normalizeScanInterval(value);
 						this._debouncedSaveSettings();
 						// Debounced: restarts the scheduler and shows one
 						// confirmation Notice after typing settles, instead

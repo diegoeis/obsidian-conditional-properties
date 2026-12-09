@@ -8,6 +8,10 @@ nav_order: 11
 
 The full, unabridged history lives in [CHANGELOG.md on GitHub](https://github.com/diegoeis/obsidian-conditional-properties/blob/main/CHANGELOG.md). Highlights of recent releases:
 
+## 0.27.1 - 2026-12-09
+### Changed
+- **Scan interval accepts any value.** The scheduled-scan interval no longer has a 5-minute floor: any positive number of minutes works, decimals included (`0.5` = 30 seconds). Empty, non-numeric, zero or negative input falls back to the default of 5 minutes. Short intervals can't stack runs, since a scheduled scan is skipped while the previous one is still in progress. Requested in [#15](https://github.com/diegoeis/obsidian-conditional-properties/issues/15).
+
 ## 0.27.0
 
 - **Excluded files and folders** — a multi-line settings field listing notes and folders the plugin must never touch, one path per line. Folders cover everything inside them at any depth, file entries match an exact note, and wildcards (`*`, `**`, `?`) are supported. Applies to scheduled scans, "Run now", "Run this rule", and the run-on-current-file command. See [Execution & Scheduling](/obsidian-conditional-properties/execution-scheduling#excluded-files-and-folders).

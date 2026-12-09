@@ -160,7 +160,7 @@ Full mechanics are in root `CLAUDE.md` → **Release**. Summary:
 - The plugin's contract is **frontmatter and titles only** — never touch note body content beyond the H1 title line immediately after frontmatter (see root `CLAUDE.md`'s "Recent fixes" section on H1 detection).
 - `exists`, `notExists`, and `isEmpty` operators ignore `ifValue` — don't add UI or logic that requires a value for them.
 - Note file actions (`rename`/`addPrefix`/`addSuffix`/`move`) must stay sanitized against path traversal; a `delete` action always stops further processing for that file in the current scan, since the file no longer exists.
-- Never drop the 5-minute minimum scan interval floor.
+- The scan interval accepts any positive number of minutes (default 5); `_normalizeScanInterval()` is its only validator, and `runScan()`'s in-progress guard is what keeps short intervals from stacking runs.
 
 ### Rule 12: Testing Requirements
 

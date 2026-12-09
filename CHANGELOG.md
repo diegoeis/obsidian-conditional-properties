@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.1 - 2026-12-09
+### Changed
+- **Scan interval accepts any value.** The scheduled-scan interval no longer has a 5-minute floor: any positive number of minutes works, decimals included (`0.5` = 30 seconds). Empty, non-numeric, zero or negative input falls back to the default of 5 minutes. Short intervals can't stack runs, since a scheduled scan is skipped while the previous one is still in progress. Requested in [#15](https://github.com/diegoeis/obsidian-conditional-properties/issues/15).
+
 ## 0.27.0 - 2026-10-06
 ### Added
 - **Excluded files and folders.** A new multi-line field in the plugin settings (right under "Notes to scan") lets you list notes and folders the plugin must never touch — one path per line, relative to the vault root. A folder entry excludes every note inside it at any depth (`Templates` also covers `Templates/daily/x.md`), a file entry matches that exact note (with or without the `.md` extension), and wildcards are supported: `*` matches within one folder (`Daily/*.md`), `**` crosses folder boundaries (`**/*.excalidraw.md`), `?` matches a single character. Leading/trailing slashes are ignored, matching is case-insensitive, blank lines and `#` comments are skipped, and regex metacharacters in a path are always treated literally — an entry can never be interpreted as a raw regular expression. The exclusion applies to every execution path: the scheduled scan, "Run now", a single rule's "Run this rule", and the "Run conditional rules on current file" command (which now reports that the file was skipped instead of silently doing nothing). Exclusions are applied before the scope slice, so excluding a folder genuinely frees up slots in a "latest N notes" scan rather than silently shrinking how many notes get processed.

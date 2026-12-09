@@ -39,7 +39,7 @@ That's it — any note with `type: meeting` in its frontmatter now gets `tags: [
 
 - **Settings** → Conditional Properties → **Run now** (all rules, whole scan scope) or **Run this rule** (just one rule)
 - **Command palette** → "Run conditional rules on vault" or "Run conditional rules on current file"
-- **Scheduled** → set a scan interval (minimum 5 minutes) and the plugin runs automatically
+- **Scheduled** → set a scan interval (any positive number of minutes, default 5) and the plugin runs automatically
 
 See [Execution & Scheduling](/execution-scheduling) for scan scopes and the Stop button.
 
