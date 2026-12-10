@@ -1,6 +1,6 @@
 # Development Guidelines for Conditional Properties
 
-> **Note:** This project uses Claude Code for AI-assisted development. See [`.claude/rules.md`](../rules.md) for the full set of project rules.
+> **Note:** This project uses Claude Code for AI-assisted development. See [`.agents/rules.md`](../rules.md) for the full set of project rules.
 
 ## ⚠️ CRITICAL: Always Follow Obsidian Official Documentation
 
@@ -19,7 +19,7 @@
 3. **VERIFY** your understanding
    - Read the TypeScript definitions (`obsidian.d.ts`) for the exact signature — useful even though this repo has no `node_modules`, since it's the authoritative source for what each method accepts and returns
    - Check example/community plugins for reference implementations
-   - Test live in Obsidian (via `./scripts/sync.sh`, see root `CLAUDE.md`) before considering anything done
+   - Test live in Obsidian (via `./scripts/sync.sh`, see root `AGENTS.md`) before considering anything done
 
 ## No Build Step
 

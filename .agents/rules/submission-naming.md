@@ -2,7 +2,7 @@
 
 Generic, portable across any Obsidian plugin repo. Validation-bot enforced — a violation blocks the `obsidian-releases` PR outright, not a style nit.
 
-Full text: [`.claude/docs/submission_requirements_for_plugins.md`](../docs/submission_requirements_for_plugins.md) (mirror of the [official submission requirements](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins)).
+Full text: [`.agents/docs/submission_requirements_for_plugins.md`](../docs/submission_requirements_for_plugins.md) (mirror of the [official submission requirements](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins)).
 
 ## Rules
 

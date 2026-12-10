@@ -2,7 +2,7 @@
 
 Generic, portable across any Obsidian plugin repo.
 
-Full text: [`.claude/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugin_guidelines.md) (mirror of the [official plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)) — see the UI and CSS sections for the canonical examples. Variable reference at the [CSS variables docs](https://docs.obsidian.md/Reference/CSS+variables/CSS+variables).
+Full text: [`.agents/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugin_guidelines.md) (mirror of the [official plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)) — see the UI and CSS sections for the canonical examples. Variable reference at the [CSS variables docs](https://docs.obsidian.md/Reference/CSS+variables/CSS+variables).
 
 ## UI/UX rules
 

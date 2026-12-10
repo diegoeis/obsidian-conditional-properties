@@ -9,10 +9,10 @@
 1. **Check official docs FIRST**: https://docs.obsidian.md/Plugins/Getting+started/Build+a+plugin (no local mirror — this is the getting-started walkthrough, not a rule set)
 2. **Verify API reference**: https://docs.obsidian.md/Reference/TypeScript+API (no local mirror — check the `obsidian` npm package's `obsidian.d.ts` for the exact method signature)
 3. **Check the type definitions** in the `obsidian` npm package's `obsidian.d.ts` (useful as a reference even though this repo has no `node_modules` — it documents the exact method signatures)
-4. **Review plugin guidelines**: [`.claude/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin_guidelines.md) — local mirror of https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines, check the live page only if the mirror looks stale
+4. **Review plugin guidelines**: [`.agents/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin_guidelines.md) — local mirror of https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines, check the live page only if the mirror looks stale
 5. **Study the sample plugin**: https://github.com/obsidianmd/obsidian-sample-plugin (no local mirror — external repo)
 
-For submission specifics, see [`.claude/docs/OBSIDIAN_PLUGIN_SUBMISSION_GUIDE.md`](docs/OBSIDIAN_PLUGIN_SUBMISSION_GUIDE.md) (this repo's own release/PR checklist), plus the two official mirrors this repo must actually comply with: [`.claude/docs/submission_requirements_for_plugins.md`](docs/submission_requirements_for_plugins.md) and [`.claude/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin_guidelines.md) — both are review-bot-enforced, not just recommendations.
+For submission specifics, see [`.agents/docs/OBSIDIAN_PLUGIN_SUBMISSION_GUIDE.md`](docs/OBSIDIAN_PLUGIN_SUBMISSION_GUIDE.md) (this repo's own release/PR checklist), plus the two official mirrors this repo must actually comply with: [`.agents/docs/submission_requirements_for_plugins.md`](docs/submission_requirements_for_plugins.md) and [`.agents/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin_guidelines.md) — both are review-bot-enforced, not just recommendations.
 
 ### Rule 2: No Assumptions Without Verification
 
@@ -21,7 +21,7 @@ Before implementing ANY feature:
 - [ ] Check TypeScript type definitions for the exact method signature
 - [ ] Look for existing plugin examples
 - [ ] Verify the approach matches official patterns
-- [ ] Test live in Obsidian via `./scripts/sync.sh` (see root `CLAUDE.md`) before considering it done
+- [ ] Test live in Obsidian via `./scripts/sync.sh` (see root `AGENTS.md`) before considering it done
 
 ## 📝 Language and Communication Rules
 
@@ -72,7 +72,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 - ❌ User data or personal information — this plugin only ever touches the user's own local vault; never log or surface frontmatter values, file paths, or vault content beyond what's needed for a `console.error` during debugging
 - ❌ Internal system paths (use vault-relative paths in documentation and Notices)
 
-This plugin has no network calls, no accounts, no telemetry — see [`.claude/docs/OBSIDIAN_DEVELOPMENT_POLICIES.md`](docs/OBSIDIAN_DEVELOPMENT_POLICIES.md). Keep it that way; any change that introduces `requestUrl`/network access must be flagged and disclosed in the README per that policy.
+This plugin has no network calls, no accounts, no telemetry — see [`.agents/docs/OBSIDIAN_DEVELOPMENT_POLICIES.md`](docs/OBSIDIAN_DEVELOPMENT_POLICIES.md). Keep it that way; any change that introduces `requestUrl`/network access must be flagged and disclosed in the README per that policy.
 
 ### Rule 6: Secure Coding Practices
 
@@ -102,7 +102,7 @@ This plugin has no network calls, no accounts, no telemetry — see [`.claude/do
 
 ### Rule 8: No Build Step — This Repo Ships Compiled JS Directly
 
-Unlike most Obsidian plugins, **this repo has no `package.json`, no TypeScript, no bundler**. `main.js` is edited directly and is exactly what Obsidian loads. There is no `npm run build`, no `npm run dev`, no lint script to run before committing (see `.claude/rules/obsidian-plugin-rules.md` for which of the 27 community-review rules still apply to plain JS vs. which are TypeScript-specific and don't apply here).
+Unlike most Obsidian plugins, **this repo has no `package.json`, no TypeScript, no bundler**. `main.js` is edited directly and is exactly what Obsidian loads. There is no `npm run build`, no `npm run dev`, no lint script to run before committing (see `.agents/rules/obsidian-plugin-rules.md` for which of the 27 community-review rules still apply to plain JS vs. which are TypeScript-specific and don't apply here).
 
 Before any release:
 - [ ] Test live via `./scripts/sync.sh` against the dev vault
@@ -117,7 +117,7 @@ Before any release:
 - ✅ Provide clear, user-facing error messages via `Notice`
 - ✅ Use `async`/`await` for asynchronous operations
 - ✅ Clean up subscriptions (`onScanStateChange` unsubscribers) when a settings tab is hidden — see `hide()` / `_teardownScanSubscriptions()` in `main.js`
-- ✅ Test on an actual Obsidian installation before release (see root `CLAUDE.md`'s live-test loop)
+- ✅ Test on an actual Obsidian installation before release (see root `AGENTS.md`'s live-test loop)
 
 **NEVER:**
 - ❌ Leave `console.log()` in committed code
@@ -128,7 +128,7 @@ Before any release:
 
 ### Rule 12a: Follow the Official Plugin Guidelines and Submission Requirements
 
-Full text in [`.claude/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin_guidelines.md) and [`.claude/docs/submission_requirements_for_plugins.md`](docs/submission_requirements_for_plugins.md) — each has a "How this applies to Conditional Properties" section at the bottom mapping every rule to this repo's actual code. For the generic, task-scoped version of these same rules (portable to any Obsidian plugin repo), see the index at [`.claude/rules/obsidian-plugin-rules.md`](rules/obsidian-plugin-rules.md). Highlights to keep enforcing here:
+Full text in [`.agents/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin_guidelines.md) and [`.agents/docs/submission_requirements_for_plugins.md`](docs/submission_requirements_for_plugins.md) — each has a "How this applies to Conditional Properties" section at the bottom mapping every rule to this repo's actual code. For the generic, task-scoped version of these same rules (portable to any Obsidian plugin repo), see the index at [`.agents/rules/obsidian-plugin-rules.md`](rules/obsidian-plugin-rules.md). Highlights to keep enforcing here:
 
 - **Never use the global `app`/`window.app`** — always `this.app`.
 - **Sentence case everywhere in the UI** (see [`rules/ui-ux.md`](rules/ui-ux.md)) — known outstanding violation: "Latest Created notes" / "Latest Modified notes" in the settings dropdown should be "Latest created notes" / "Latest modified notes". Fix opportunistically, don't leave new violations.
@@ -145,10 +145,10 @@ Full text in [`.claude/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin
 
 ### Rule 10: Release Checklist
 
-Full mechanics are in root `CLAUDE.md` → **Release**. Summary:
+Full mechanics are in root `AGENTS.md` → **Release**. Summary:
 
 1. **Code Quality**: no stray `console.log()`, feature tested live via `./scripts/sync.sh`.
-2. **Documentation**: `README.md`, `CHANGELOG.md`, `.claude/docs/features-info.md` (if it changes user-facing behavior), and any related PRD/FRD under `.claude/docs/product/` updated.
+2. **Documentation**: `README.md`, `CHANGELOG.md`, `.agents/docs/features-info.md` (if it changes user-facing behavior), and any related PRD/FRD under `.agents/docs/product/` updated.
 3. **Versioning**: `manifest.json` version bumped, `versions.json` mapping added.
 4. **Git**: all changes committed in English, tag created **without** a `v` prefix (`X.Y.Z`, not `vX.Y.Z`), pushed only on the push that publishes the release.
 5. **GitHub Release**: publish a release from the tag — the `release.yml` workflow zips `manifest.json`, `main.js`, `styles.css` automatically.
@@ -157,7 +157,7 @@ Full mechanics are in root `CLAUDE.md` → **Release**. Summary:
 
 ### Rule 11: Rule Engine Contract
 
-- The plugin's contract is **frontmatter and titles only** — never touch note body content beyond the H1 title line immediately after frontmatter (see root `CLAUDE.md`'s "Recent fixes" section on H1 detection).
+- The plugin's contract is **frontmatter and titles only** — never touch note body content beyond the H1 title line immediately after frontmatter (see root `AGENTS.md`'s "Recent fixes" section on H1 detection).
 - `exists`, `notExists`, and `isEmpty` operators ignore `ifValue` — don't add UI or logic that requires a value for them.
 - Note file actions (`rename`/`addPrefix`/`addSuffix`/`move`) must stay sanitized against path traversal; a `delete` action always stops further processing for that file in the current scan, since the file no longer exists.
 - The scan interval accepts any positive number of minutes (default 5); `_normalizeScanInterval()` is its only validator, and `runScan()`'s in-progress guard is what keeps short intervals from stacking runs.
@@ -171,7 +171,7 @@ Full mechanics are in root `CLAUDE.md` → **Release**. Summary:
 - [ ] "Run now", "Run current file", and "Stop" commands behave correctly, including mid-scan cancellation
 - [ ] Note file actions (rename/prefix/suffix/move/delete) never write outside the vault, even with adversarial placeholder input (`../`, absolute paths)
 
-**🚨 Live-testing via `obsidian eval` against the dev vault can destroy real user data if you're not careful** — it already has once (a live test overwrote the user's real rules by swapping `plugin.settings` and then closing the settings tab, which flushes a real save unconditionally). See [`CLAUDE.md`](../CLAUDE.md) → "The dev vault is real user data" for the mandatory rules: test logic against an isolated fake instance (never the real `plugin.settings`), never close the settings tab while fake data is loaded into it, and if a real settings swap is unavoidable, back up → verify the backup parses → test → restore → save for real → re-read `data.json` from disk to confirm, all in one uninterrupted sequence.
+**🚨 Live-testing via `obsidian eval` against the dev vault can destroy real user data if you're not careful** — it already has once (a live test overwrote the user's real rules by swapping `plugin.settings` and then closing the settings tab, which flushes a real save unconditionally). See [`AGENTS.md`](../AGENTS.md) → "The dev vault is real user data" for the mandatory rules: test logic against an isolated fake instance (never the real `plugin.settings`), never close the settings tab while fake data is loaded into it, and if a real settings swap is unavoidable, back up → verify the backup parses → test → restore → save for real → re-read `data.json` from disk to confirm, all in one uninterrupted sequence.
 
 ## 📚 Reference Links
 
@@ -179,9 +179,9 @@ Full mechanics are in root `CLAUDE.md` → **Release**. Summary:
 - Docs (no local mirror): https://docs.obsidian.md
 - Plugin API (no local mirror): https://docs.obsidian.md/Reference/TypeScript+API
 - Sample Plugin (no local mirror): https://github.com/obsidianmd/obsidian-sample-plugin
-- Plugin Guidelines: [`.claude/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin_guidelines.md) (official page for freshness checks: https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)
-- Submission Requirements: [`.claude/docs/submission_requirements_for_plugins.md`](docs/submission_requirements_for_plugins.md) (official page for freshness checks: https://docs.obsidian.md/community-directory/submission-requirements-for-plugins)
-- Developer Policies: [`.claude/docs/OBSIDIAN_DEVELOPMENT_POLICIES.md`](docs/OBSIDIAN_DEVELOPMENT_POLICIES.md) (official page for freshness checks: https://docs.obsidian.md/Developer+policies)
+- Plugin Guidelines: [`.agents/docs/obsidian_plugin_guidelines.md`](docs/obsidian_plugin_guidelines.md) (official page for freshness checks: https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)
+- Submission Requirements: [`.agents/docs/submission_requirements_for_plugins.md`](docs/submission_requirements_for_plugins.md) (official page for freshness checks: https://docs.obsidian.md/community-directory/submission-requirements-for-plugins)
+- Developer Policies: [`.agents/docs/OBSIDIAN_DEVELOPMENT_POLICIES.md`](docs/OBSIDIAN_DEVELOPMENT_POLICIES.md) (official page for freshness checks: https://docs.obsidian.md/Developer+policies)
 - Community Plugins repo (no local mirror): https://github.com/obsidianmd/obsidian-releases
 
 **Development:**

@@ -1,6 +1,6 @@
 # Obsidian Plugin Development Rules — Index
 
-Generic quick-reference for developing **any** Obsidian plugin — not tied to a specific project. Drop this whole `.claude/rules/` folder into any Obsidian plugin repo and it applies as-is; project-specific rules belong in that repo's own `CLAUDE.md` / `.claude/rules.md`, not here.
+Generic quick-reference for developing **any** Obsidian plugin — not tied to a specific project. Drop this whole `.agents/rules/` folder into any Obsidian plugin repo and it applies as-is; project-specific rules belong in that repo's own `AGENTS.md` / `.agents/rules.md`, not here.
 
 These rules apply whether the plugin ships TypeScript with a build step or plain JS with none — where the linked docs show a TypeScript example, apply the same underlying API/principle in JS; the syntax differs, the API contract doesn't.
 

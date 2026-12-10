@@ -4,7 +4,7 @@ description: Release Command
 
 # Release Command
 
-Run this command when ready to ship a new release. This repo has **no build step** — `main.js` is edited directly and is exactly what Obsidian loads. The steps below mirror `.github/workflows/release.yml` and the release checklist in root `CLAUDE.md`.
+Run this command when ready to ship a new release. This repo has **no build step** — `main.js` is edited directly and is exactly what Obsidian loads. The steps below mirror `.github/workflows/release.yml` and the release checklist in root `AGENTS.md`.
 
 ## Steps
 
@@ -18,8 +18,8 @@ Run this command when ready to ship a new release. This repo has **no build step
 
 3. **Update docs alongside the version bump**:
    - `CHANGELOG.md` — what changed and why
-   - `.claude/docs/features-info.md` — if user-facing behavior changed
-   - Any related PRD/FRD under `.claude/docs/product/` — if a spec exists
+   - `.agents/docs/features-info.md` — if user-facing behavior changed
+   - Any related PRD/FRD under `.agents/docs/product/` — if a spec exists
 
 4. **Commit**:
    ```
@@ -39,7 +39,7 @@ Run this command when ready to ship a new release. This repo has **no build step
 - ✅ Correct: `0.23.1`, `0.24.0`, `1.0.0`
 - ❌ Wrong: `v0.23.1`, `v0.24.0`, `v1.0.0`
 
-Create the tag **only on push**, per `.claude/rules.md` / root `CLAUDE.md`.
+Create the tag **only on push**, per `.agents/rules.md` / root `AGENTS.md`.
 
 6. **Push everything**:
    ```

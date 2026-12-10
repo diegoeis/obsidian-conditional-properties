@@ -1,5 +1,5 @@
 // This repo ships hand-written CommonJS main.js directly (no bundler, no
-// TypeScript source — see CLAUDE.md). eslint-plugin-obsidianmd's rules below
+// TypeScript source — see AGENTS.md). eslint-plugin-obsidianmd's rules below
 // assume a bundler compiles `import` syntax down to `require()`, which is
 // what a real plugin's shipped main.js always looks like at runtime anyway —
 // so `no-require-imports` doesn't apply here, and destructuring `Plugin`

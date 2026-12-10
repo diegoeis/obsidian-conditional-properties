@@ -387,7 +387,7 @@ This repo is plain JS (no `.ts` files, no build), so a few sections above transl
 
 - **Global app instance**: `main.js` already uses `this.app` throughout — never the bare `app` global. Keep it that way.
 - **Console logging**: already scoped to `console.error()` on real failure paths only — no stray `console.log()`.
-- **Organizing code in folders**: not applicable — this repo is intentionally a single `main.js` file by design (see root `CLAUDE.md`), not a multi-file `.ts` build.
+- **Organizing code in folders**: not applicable — this repo is intentionally a single `main.js` file by design (see root `AGENTS.md`), not a multi-file `.ts` build.
 - **Placeholder class names**: none present — `ConditionalPropertiesPlugin` / `ConditionalPropertiesSettingTab` are the real names, not leftovers from the sample plugin.
 - **Node/Electron APIs, mobile**: none used. See [`submission_requirements_for_plugins.md`](submission_requirements_for_plugins.md) for the `isDesktopOnly` status.
 - **Lookbehind regex**: none of the regexes in `main.js` (H1 detection, YAML block detection, etc.) use lookbehind — keep new regexes free of `(?<=...)`/`(?<!...)` for iOS < 16.4 compatibility.

@@ -2,7 +2,7 @@
 
 Generic, portable across any Obsidian plugin repo.
 
-Full text: [`.claude/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugin_guidelines.md) → "Improper resource cleanup" section (mirror of the [official plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)).
+Full text: [`.agents/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugin_guidelines.md) → "Improper resource cleanup" section (mirror of the [official plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)).
 
 ## Rules
 
@@ -30,4 +30,4 @@ Full text: [`.claude/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugi
 
 ## This repo (Conditional Properties)
 
-`onload()` registers the scheduler interval and both commands through `registerInterval`/`addCommand`; the settings tab unsubscribes from `onScanStateChange` in its own `hide()` (`_teardownScanSubscriptions()`). Keep new long-running work on the same pattern — see [`CLAUDE.md`](../../CLAUDE.md) → Architecture.
+`onload()` registers the scheduler interval and both commands through `registerInterval`/`addCommand`; the settings tab unsubscribes from `onScanStateChange` in its own `hide()` (`_teardownScanSubscriptions()`). Keep new long-running work on the same pattern — see [`AGENTS.md`](../../AGENTS.md) → Architecture.

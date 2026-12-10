@@ -2,7 +2,7 @@
 
 Generic, portable across any Obsidian plugin repo. These are **not optional** — treat every item as a release blocker, same weight as the validation-bot rules in [`submission-naming.md`](submission-naming.md).
 
-Full text: [`.claude/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugin_guidelines.md) (mirror of the [official plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)).
+Full text: [`.agents/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugin_guidelines.md) (mirror of the [official plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)).
 
 ## Rules
 

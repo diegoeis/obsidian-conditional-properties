@@ -15,7 +15,7 @@ Before submitting, ensure you have:
 - [ ] `versions.json` mapping every released version to its minimum Obsidian version
 - [ ] Valid `manifest.json` with all required fields
 - [ ] `id` in `manifest.json` matches what's registered in `community-plugins.json` (only relevant for the very first submission — this plugin is already listed, so this applies to `community-plugins.json` diffs only if the `id` ever needs to change, which it shouldn't)
-- [ ] Git tag matching the version in `manifest.json` — **no `v` prefix** (see `.claude/commands/release.md`)
+- [ ] Git tag matching the version in `manifest.json` — **no `v` prefix** (see `.agents/commands/release.md`)
 
 ## Repository Requirements
 
@@ -125,7 +125,7 @@ For every release:
 
 1. Bump `version` in `manifest.json`
 2. Add the corresponding entry to `versions.json`
-3. Update `CHANGELOG.md` (and `.claude/docs/features-info.md` / relevant PRD-FRD if behavior changed)
+3. Update `CHANGELOG.md` (and `.agents/docs/features-info.md` / relevant PRD-FRD if behavior changed)
 4. Tag `X.Y.Z` (no `v` prefix) and push
 5. Publish a GitHub Release from the tag — `release.yml` builds and attaches `manifest.json`, `main.js`, `versions.json` automatically
 6. No further action needed in `obsidian-releases` — it already tracks this repo via `community-plugins.json`; users get the update automatically

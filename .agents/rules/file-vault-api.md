@@ -2,7 +2,7 @@
 
 Generic, portable across any Obsidian plugin repo.
 
-Full text: [`.claude/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugin_guidelines.md) (mirror of the [official plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)) — see the sections on `Vault.modify`, `FileManager.processFrontMatter`, vault iteration, and `normalizePath`.
+Full text: [`.agents/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugin_guidelines.md) (mirror of the [official plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines)) — see the sections on `Vault.modify`, `FileManager.processFrontMatter`, vault iteration, and `normalizePath`.
 
 ## Rules
 
@@ -30,7 +30,7 @@ Full text: [`.claude/docs/obsidian_plugin_guidelines.md`](../docs/obsidian_plugi
 
 ## This repo (Conditional Properties)
 
-- Reads frontmatter via `metadataCache.getFileCache(file).frontmatter`, writes via `fileManager.processFrontMatter` — see [`CLAUDE.md`](../../CLAUDE.md) → Architecture → Persistence.
+- Reads frontmatter via `metadataCache.getFileCache(file).frontmatter`, writes via `fileManager.processFrontMatter` — see [`AGENTS.md`](../../AGENTS.md) → Architecture → Persistence.
 - `_sanitizeFilenameComponent()` / `_sanitizeVaultFolderPath()` in `main.js` roll their own traversal-stripping for Note file actions (rename/prefix/suffix/move) **on top of**, not instead of, `normalizePath()` — any change here must keep both layers.
 - `app.metadataTypeManager` / `app.internalPlugins` are used for typed-property coercion and Daily Notes/Templates date-format detection because there's no public API for either. Both are wrapped in `try/catch` with a safe fallback since they're undocumented internals — keep it that way.
 - `app.internalPlugins.plugins.bookmarks.instance` (items tree, `addItem`/`removeItem`/`onItemsChanged`) is used for the "Bookmark file" / "Remove bookmark" THEN actions — same undocumented-internal category, same try/catch + defensive `typeof fn === "function"` pattern (see `_applyBookmarkAction()`/`_listBookmarkGroups()` in `main.js`).
